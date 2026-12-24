@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org https://friendbot.stellar.org; base-uri 'none'; form-action 'none'"
+    />
+    <title>Last Carbon</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">A digital tear-off pad on Stellar Testnet</p>
+      <h1>Last Carbon</h1>
+      <p class="question">Which copy first loses your mark?</p>
+      <p class="lede">
+        Each sheet copies only the ink that survived on the sheet before it, through a
+        stencil. A Stellar contract computes every sheet and names the first one where a
+        mark is gone, so nobody has to open the copies one by one.
+      </p>
+      <nav>
+        <a href="#viewer">The published edition</a>
+        <a href="#draw">Draw your own</a>
+        <a href="#open">Open a contract</a>
+      </nav>
+    </header>
+    <main>
+      <section id="viewer" aria-labelledby="viewer-title">
+        <h2 id="viewer-title">The published edition</h2>
+        <p id="viewer-note"></p>
+        <p class="buttons">
+          <button type="button" id="trace" class="primary">Trace I</button>
+          <a id="back" href="#" hidden>Back to the published edition</a>
+        </p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="result"></div>
+      </section>
+
+      <section id="draw" aria-labelledby="draw-title">
+        <h2 id="draw-title">Draw your own pad</h2>
+        <p>
+          Draw the marks you care about, then cut each stencil: a lit cell is a hole that
+          lets ink through. Checking it on Testnet creates a new contract that computes
+          your sheets with the same program as the published edition.
+        </p>
+        <p class="buttons">
+          <button type="button" id="use-example" class="quiet">
+            Start from the example
+          </button>
+          <button type="button" id="clear" class="quiet">Start blank</button>
+        </p>
+        <div id="controls"></div>
+        <div id="boards"></div>
+        <h3>Preview <small>computed in your browser, not checked on chain</small></h3>
+        <div id="preview" aria-live="polite"></div>
+        <p class="buttons">
+          <button type="button" id="publish" class="primary">Check on Testnet</button>
+          <span id="publish-note"></span>
+        </p>
+        <p id="publish-progress" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="open" aria-labelledby="open-title">
+        <h2 id="open-title">Open any edition</h2>
+        <p>
+          Paste the contract ID of a pad someone published. Add the creation transaction
+          hash to have that checked too.
+        </p>
+        <form id="open-form">
+          <label
+            >Contract ID <input id="open-id" autocomplete="off" spellcheck="false"
+          /></label>
+          <label
+            >Creation transaction (optional)
+            <input id="open-tx" autocomplete="off" spellcheck="false"
+          /></label>
+          <button type="submit">Open</button>
+        </form>
+        <p id="open-message" role="status"></p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Testnet only: nothing here has any value, and Testnet is reset from time to time.
+        Last Carbon models pixels, not real carbon paper.
+      </p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "last-carbon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A digital tear-off pad on Stellar: see the first sheet where a drawn mark disappears.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "tsx scripts/serve.ts",
+    "build": "tsx scripts/build-web.ts",
+    "check": "tsx scripts/check.ts",
+    "deploy": "tsx scripts/deploy.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:ui": "node --import tsx --test test/ui/*.test.ts",
+    "test:live": "node --import tsx --test --test-concurrency=1 test/live/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

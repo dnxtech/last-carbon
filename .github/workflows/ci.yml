@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the toolchain in rust-toolchain.toml
+        run: rustup show
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: stellar contract build
+      - name: The build is the program deployed on Testnet
+        run: |
+          built=$(sha256sum target/wasm32v1-none/release/last_carbon.wasm | cut -d' ' -f1)
+          deployed=$(jq -r .wasmHash deployment.json)
+          echo "built    $built"
+          echo "deployed $deployed"
+          test "$built" = "$deployed"
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Uses the Google Chrome already on the runner. No browser is downloaded.
+      - run: npm run test:ui
+
+  testnet:
+    # Reads and writes public Testnet, so it can fail when Testnet is down or reset.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:live
