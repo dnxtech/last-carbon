@@ -130,8 +130,10 @@ npm run lint && npm run typecheck && cargo clippy --all-targets -- -D warnings
 ```
 
 The offline tests replay a labelled recording of the real chain answers
-(`test/fixtures/testnet.json`). The app never reads that file. CI also builds the
-contract and fails if its hash differs from the deployed one.
+(`test/fixtures/testnet.json`). The app never reads that file. A CI job on macOS
+(Apple silicon), the platform the contract was deployed from, rebuilds it and fails if
+its hash differs from the deployed one. Building the same source on Linux gives
+different bytes.
 
 ## After a Testnet reset
 

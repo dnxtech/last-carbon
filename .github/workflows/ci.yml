@@ -20,9 +20,19 @@ jobs:
       - run: cargo test --workspace
       - uses: stellar/stellar-cli@v30.0.1
       - run: stellar contract build
+
+  reproduce:
+    # The deployed Wasm was built on Apple silicon; other platforms give other bytes.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the toolchain in rust-toolchain.toml
+        run: rustup show
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: stellar contract build
       - name: The build is the program deployed on Testnet
         run: |
-          built=$(sha256sum target/wasm32v1-none/release/last_carbon.wasm | cut -d' ' -f1)
+          built=$(shasum -a 256 target/wasm32v1-none/release/last_carbon.wasm | cut -d' ' -f1)
           deployed=$(jq -r .wasmHash deployment.json)
           echo "built    $built"
           echo "deployed $deployed"
