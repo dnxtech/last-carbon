@@ -23,7 +23,7 @@ jobs:
 
   reproduce:
     # The deployed Wasm was built on Apple silicon; other platforms give other bytes.
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Install the toolchain in rust-toolchain.toml
