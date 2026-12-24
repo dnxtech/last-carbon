@@ -1,4 +1,4 @@
-> **Demo video:** VIDEO_URL_GOES_HERE (not uploaded yet)
+**[▶ Download the demo video (2:09, narrated, MP4)](docs/demo.mp4?raw=true)**
 
 # Last Carbon
 
@@ -161,7 +161,6 @@ builds the contract, deploys it with a new throwaway key, and rewrites
 
 ## Not done
 
-- The demo video is not uploaded yet.
 - Not tried with illustrators or any other users.
 - Phone layout is tested at a phone-sized window, not on a physical phone.
 - Signing with your own wallet is not offered; publishing uses a throwaway Testnet key.
