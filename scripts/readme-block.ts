@@ -19,6 +19,7 @@ export function deploymentBlock(deployment: Deployment): string {
   const { deployedAt, contractId, wasmHash, uploadTx, createTx, deployer } = deployment;
   return [
     START,
+    "",
     `Public Testnet, deployed ${deployedAt.slice(0, 10)}.`,
     "",
     `- Contract: [\`${contractId}\`](${contractLink(contractId)})`,
@@ -33,6 +34,7 @@ export function deploymentBlock(deployment: Deployment): string {
     "```bash",
     `stellar contract invoke --network testnet --source-account ${deployer} --id ${contractId} --send=no -- edition`,
     "```",
+    "",
     END,
   ].join("\n");
 }

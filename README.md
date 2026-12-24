@@ -61,19 +61,19 @@ Open http://localhost:4310 and press **Trace I**. No keys, settings or payment.
 
 <!-- deployment:start -->
 
-Public Testnet, deployed 2026-12-23.
+Public Testnet, deployed 2026-12-24.
 
-- Contract: [`CDCZ47A2ISA645H352IBHVAJTPGFJ25BM356GPBPZWXEQAGW3PD4TXXO`](https://stellar.expert/explorer/testnet/contract/CDCZ47A2ISA645H352IBHVAJTPGFJ25BM356GPBPZWXEQAGW3PD4TXXO)
+- Contract: [`CAAODW7FV67LXZKA2IZSY75U5VL4HB3BZ5YVAY2DIXT6IZY47QTO4J7S`](https://stellar.expert/explorer/testnet/contract/CAAODW7FV67LXZKA2IZSY75U5VL4HB3BZ5YVAY2DIXT6IZY47QTO4J7S)
 - Wasm SHA-256: `5fc6383f8136f70b2d181f454e7587761329dd4e3139c0cdf49b46c12832bfee`
-- Upload transaction: [`f1596bba71683eb613ed7434d0709e8fbd644700b5fecb167a359d740c634c02`](https://stellar.expert/explorer/testnet/tx/f1596bba71683eb613ed7434d0709e8fbd644700b5fecb167a359d740c634c02)
-- Creation transaction: [`a243278607ac626cacd30c57e3b5dc1d43925584444c2627da0cffcb9c544478`](https://stellar.expert/explorer/testnet/tx/a243278607ac626cacd30c57e3b5dc1d43925584444c2627da0cffcb9c544478)
+- Upload transaction: [`df7cc33808c155d9437b547ddd6c06f3bd773ce5c15acb0b5707087cd6573054`](https://stellar.expert/explorer/testnet/tx/df7cc33808c155d9437b547ddd6c06f3bd773ce5c15acb0b5707087cd6573054)
+- Creation transaction: [`d75f0a48794d65c1ff19293177c4c4ba3106f52bc61cb84786a425828fd9c11e`](https://stellar.expert/explorer/testnet/tx/d75f0a48794d65c1ff19293177c4c4ba3106f52bc61cb84786a425828fd9c11e)
 
 Read the published edition with the
 [Stellar CLI](https://developers.stellar.org/docs/tools/cli). A public address is
 enough for a read, so no key is needed:
 
 ```bash
-stellar contract invoke --network testnet --source-account GD475JWWDLI3QFJSEBFNWPSMR7X7MHRC3P5G5X63WKSV4GLVGR6BOFE2 --id CDCZ47A2ISA645H352IBHVAJTPGFJ25BM356GPBPZWXEQAGW3PD4TXXO --send=no -- edition
+stellar contract invoke --network testnet --source-account GAVPXMK4WNPKESHJRT2JXODRC5IE2K65XZCAGOFCDBQT7YBU7NJLCLY4 --id CAAODW7FV67LXZKA2IZSY75U5VL4HB3BZ5YVAY2DIXT6IZY47QTO4J7S --send=no -- edition
 ```
 
 <!-- deployment:end -->
@@ -158,6 +158,13 @@ builds the contract, deploys it with a new throwaway key, and rewrites
 - Editions and their mark names are public and cannot be deleted. Do not put anything
   private in them.
 - The browser's throwaway key is kept in local storage. It holds only play money.
+
+## Not done
+
+- The demo video is not uploaded yet.
+- Not tried with illustrators or any other users.
+- Phone layout is tested at a phone-sized window, not on a physical phone.
+- Signing with your own wallet is not offered; publishing uses a throwaway Testnet key.
 
 ## License
 
