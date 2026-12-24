@@ -60,13 +60,14 @@ function heading(title: string, note: (Node | string)[]) {
   byId("viewer-note").replaceChildren(...note);
 }
 
-function route() {
+/** `title` names a shared edition; the publisher sees their own as "Your edition". */
+function route(title = "A shared edition") {
   const source = shared();
   clearViewer();
   byId("back").hidden = !source;
   if (source) {
     traceButton.textContent = "Read again";
-    heading("A shared edition", ["Read from the contract named in this link."]);
+    heading(title, ["Read from the contract named in this link."]);
     void show(source);
   } else {
     traceButton.textContent = `Trace ${examplePad.marks[0]!.name}`;
@@ -103,7 +104,7 @@ async function publish(pad: Pad) {
     const address = `#edition=${created.contractId}&tx=${created.hash}`;
     say("Done. ", link(address, "Link to your edition"), " (opens in a new tab).");
     history.pushState(null, "", address);
-    route();
+    route("Your edition");
     byId("viewer").scrollIntoView();
   } catch (error) {
     progress.className = "failed";
