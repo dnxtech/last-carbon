@@ -1,4 +1,8 @@
-**[▶ Download the demo video (2:09, narrated, MP4)](docs/demo.mp4?raw=true)**
+**Demo video (2:09, narrated)**
+
+https://github.com/user-attachments/assets/070e573b-c300-4e7d-acac-94845f31ec73
+
+[Download the MP4](docs/demo.mp4?raw=true)
 
 # Last Carbon
 
